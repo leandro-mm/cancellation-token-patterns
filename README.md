@@ -2,7 +2,29 @@
 > code examples using dotnet and C#
 
 ## The Context
-Context here
+When a cancellation action starts, our system needs to identify whether the cancelation can happen or terminate it quickly.
+Cancelations can fall into these situations: timeouts, resource constraints, shutdown procedures.
+
+## The Problem
+Inadequate cancellation implementationion can lead to
+- Resource accumulation: can gradually degrades system performance
+- Unresponsive user interfaces: creates frustrating experiences
+- Wasted computational cycles: can impact scalability
+- Difficulty in implementing clean shutdown procedures for services and applications
+- Increased complexity in error handling and resource cleanup scenarios
+
+## Dotnet Cancellation Components
+
+### CancellationTokenSource 
+- The control mechanism
+- Reference type that manages the lifecycle of cancellation requests and maintains associated resources (callback registrations and timer instances).
+- 
+### CancellationToken
+- Cancellation state information
+- A value type with no allocating managed memory
+
+
+
 
  ```csharp 
 //c# code here
@@ -24,6 +46,7 @@ Context here
 - Plugins load automatically and respond to data changes
 
  ## References
+ [Mastering Cancellation Token in C#](https://medium.com/@shanto462/mastering-cancellation-token-in-c-from-basics-to-advanced-scenarios-00ab7bd0be0d)
 [reference](https://www.google.com)
 
 ## License
