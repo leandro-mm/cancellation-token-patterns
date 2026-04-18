@@ -18,7 +18,28 @@ Inadequate cancellation implementationion can lead to
 ### CancellationTokenSource 
 - The control mechanism
 - Reference type that manages the lifecycle of cancellation requests and maintains associated resources (callback registrations and timer instances).
-- 
+- Creating Cancellation Sources:
+```csharp 
+using var source = new CancellationTokenSource();
+var token = source.Token;
+
+using var sourceWithTimeOut = new CancellationTokenSource(TimeSpan.FromMinutes(10));
+var tokenWithTimeOut = sourceWithTimeOut.Token;
+```
+- Using Cancellation Sources:
+```csharp 
+try
+{
+    await ExecuteLongRunningTaskAsync(token);
+    await PerformDataTransferAsync(tokenWithTimeOut);
+}
+catch (OperationCanceledException)
+{
+    Console.WriteLine("Task was interrupted");
+}
+
+
+```
 ### CancellationToken
 - Cancellation state information
 - A value type with no allocating managed memory
