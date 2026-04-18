@@ -7,9 +7,9 @@ Cancelations can fall into these situations: timeouts, resource constraints, shu
 
 ## The Problem
 Inadequate cancellation implementationion can lead to
-- Resource accumulation: can gradually degrades system performance
-- Unresponsive user interfaces: creates frustrating experiences
-- Wasted computational cycles: can impact scalability
+- **Resource accumulation**: can gradually degrades system performance
+- **Unresponsive user interfaces**: creates frustrating experiences
+- **Wasted computational cycles**: can impact scalability
 - Difficulty in implementing clean shutdown procedures for services and applications
 - Increased complexity in error handling and resource cleanup scenarios
 
@@ -23,12 +23,22 @@ Inadequate cancellation implementationion can lead to
 - Cancellation state information
 - A value type with no allocating managed memory
 
-
-
-
- ```csharp 
-//c# code here
+#### Core Properties
+- **IsCancellationRequested**: Provides immediate status without throwing exceptions
+- **ThrowIfCancellationRequested()**: Converts cancellation state into exception flow
+```csharp 
+public async Task ProcessWorkloadAsync(CancellationToken cancellationToken = default)
+{
+    foreach (var item in GetWorkItems())
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        await ProcessSingleItemAsync(item, cancellationToken);
+    }
+}
 ```
+- **Register()**: Enables callback execution during cancellation events
+- **None**: Represents a permanently uncancelled token for scenarios requiring a default
+
 
 
 
