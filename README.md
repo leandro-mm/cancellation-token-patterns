@@ -5,7 +5,7 @@
 - Cancelations can fall into these situations: timeouts, resource constraints, shutdown procedures.
 - When a cancellation action starts, our system needs to identify whether the cancelation can happen or terminate it quickly.
 
-## The Problem
+## The Chalenge
 Inadequate cancellation implementationion can lead to
 - **Resource accumulation**: can gradually degrades system performance
 - **Unresponsive user interfaces**: creates frustrating experiences
